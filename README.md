@@ -20,6 +20,16 @@ is a free and highly versatile router firmware.
   - Can be used as a NAS or a small general-purpose server thanks to its M.2 SSD slot and USB 3.0 port.
     (The M.2 SSD and 5G modem can be installed simultaneously.)
   - Serial console is easily accessible for debugging and initial installation of the firmware.
+- Xiaomi Mi Router 3G v1:
+  [AliExpress](https://www.aliexpress.com/item/32837907107.html),
+  [OpenWRT](https://openwrt.org/toh/xiaomi/mir3g)
+  - I'm using one of these to extend my Wi-Fi range
+  - Wi-Fi 5 (802.11ac) and WPA3
+  - 3x 1 Gbps Ethernet
+  - Flashable over serial
+  - No longer available
+  - v2 is a completely different device with a lot worse hardware
+
 
 ## Instructions for 5G connectivity
 - [Reddit discussion on building a 5G modem/router with OpenWRT](https://www.reddit.com/r/openwrt/comments/1bsb1qw/crafting_the_perfect_5g_modemrouter_with_openwrt/)
