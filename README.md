@@ -11,6 +11,11 @@ is a free and highly versatile router firmware.
   [Youyeetoo](https://www.youyeetoo.com/search/?Keyword=BPI-R4)
   - My go-to device for OpenWRT
   - Wi-Fi 7 and WPA3 (over 1 Gbps Wi-Fi)
+    - However, the Wi-Fi chip (BE14) has a low emission power and therefore a short range.
+      In my experience, 2-3 indoor walls are sufficient to block the signal
+      for clients with small antennas such as ESP8266 based IoT devices.
+      Please see the [OpenWRT page](https://openwrt.org/inbox/toh/sinovoip/bananapi_bpi-r4#optional_improvements)
+      for details.
   - 2x 10 Gbps SFP+ ports
   - Can be powered over USB-c, so you can also use the device on the go.
   - Firmware is easy to install, as you can boot the device from an SD card.
