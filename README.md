@@ -25,6 +25,7 @@ is a free and highly versatile router firmware.
   - Can be used as a NAS or a small general-purpose server thanks to its M.2 SSD slot and USB 3.0 port.
     (The M.2 SSD and 5G modem can be installed simultaneously.)
   - Serial console is easily accessible for debugging and initial installation of the firmware.
+  - [Jumbo frames are not supported. (Max. MTU is 2000.)](https://forum.banana-pi.org/t/bpi-r4-10gbe-sfp-mtu-only-support-2k/23861)
 - Xiaomi Mi Router 3G v1:
   [AliExpress](https://www.aliexpress.com/item/32837907107.html),
   [OpenWRT](https://openwrt.org/toh/xiaomi/mir3g)
