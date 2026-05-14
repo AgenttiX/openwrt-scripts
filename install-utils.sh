@@ -11,7 +11,7 @@ fi
 # bind-host and curl/wget are required for DDNS
 # qrencode is required for generating WireGuard QR codes.
 opkg install bind-host curl git git-http librespeed-go \
-  luci-app-attendedsysupgrade luci-app-ddns luci-app-snmpd luci-app-https-dns-proxy \
+  luci-app-attendedsysupgrade luci-app-ddns luci-app-snmpd luci-app-https-dns-proxy luci-app-wol \
   luci-proto-wireguard mosh-server nano owut qrencode tmux
 
 # Enable the LibreSpeed service here, if not already enabled.
