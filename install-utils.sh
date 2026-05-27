@@ -1,18 +1,72 @@
-#!/usr/bin/env sh
-set -eu
+#!/usr/bin/env bash
+set -euo pipefail
+# You may need to run these before you can run this script:
+# apk update
+# apk add bash
 
-if command -v opkg > /dev/null; then
-  opkg update
-else
-  apk update
-fi
+# TODO: Add checking for the input arguments --5g, --nas --nas-usb
+
+INSTALL_5G=false
+INSTALL_NAS=false
+INSTALL_NAS_USB=false
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --5g) INSTALL_5G=true;;
+    --nas) INSTALL_NAS=True;;
+    --nas-usb)
+      INSTALL_NAS=true
+      INSTALL_NAS_USB=true
+      ;;
+  esac
+  shift
+done
 
 # For dev builds: luci luci-ssl
 # bind-host and curl/wget are required for DDNS
 # qrencode is required for generating WireGuard QR codes.
-opkg install bind-host curl git git-http librespeed-go \
-  luci-app-attendedsysupgrade luci-app-ddns luci-app-snmpd luci-app-https-dns-proxy luci-app-wol \
-  luci-proto-wireguard mosh-server nano owut qrencode tmux
+PACKAGES=(
+  "bash" "bind-host" "curl" "git" "git-http" "librespeed-go"
+  "luci-app-attendedsysupgrade" "luci-app-ddns" "luci-app-https-dns-proxy" "luci-app-snmpd" "luci-app-wol"
+  "luci-proto-wireguard" "mosh-server" "nano" "owut" "qrencode" "tmux" "wpad-mbedtls"
+)
+# The mwan3 package is for load-balancing between multiple WAN connections.
+# QMI is the default mode for Quectel RM520N-GL.
+# For MBIM modems, please install luci-proto-mbim.
+if [ "$INSTALL_5G" = true ]; then
+  PACKAGES+=(
+    "kmod-usb-serial" "kmod-usb-serial-option" "luci-app-mwan3" "luci-proto-qmi" "sms-tool"
+  )
+fi
+
+if [ "$INSTALL_NAS" = true ]; then
+  PACKAGES+=(
+    "badblocks" "block-mount" "e2fsprogs" "hdparm" "parted"
+  )
+  if grep ext4 /proc/filesystems; then :; else
+    PACKAGES_NAS+=("kmod-fs-ext4")
+  fi
+  if [ "${INSTALL_NAS_USB}" = true ]; then
+    PACKAGES+=(
+      # If the storage device is not visible with "ls /dev/sd*" after installing these,
+      # then also install kmod-usb-storage-uas.
+      "kmod-usb-storage" "usbutils"
+    )
+  fi
+fi
+
+if command -v apk > /dev/null; then
+  apk update
+  if apk info | grep wpad-basic; then
+    apk del wpad-basic*
+  fi
+  apk add "${PACKAGES[@]}"
+else
+  opkg update
+  if opkg list-installed | grep wpad-basic; then
+    opkg remove wpad-basic*
+  fi
+  opkg install "${PACKAGES[@]}"
+fi
 
 # Enable the LibreSpeed service here, if not already enabled.
 # The default port is 8989.

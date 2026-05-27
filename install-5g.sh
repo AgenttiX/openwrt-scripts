@@ -1,14 +1,12 @@
 #!/usr/bin/env sh
 set -eu
 
+# Run install-utils.sh first before running this script.
+
 # MODEL="$(< /tmp/sysinfo/model)"
 # if [ "${MODEL}" = "Bananapi BPI-R4" ]; then
 
 opkg update
-# The mwan3 package is for load-balancing between multiple WAN connections.
-# QMI is the default mode for Quectel RM520N-GL.
-# For MBIM modems, please install luci-proto-mbim.
-opkg install kmod-usb-serial kmod-usb-serial-option luci-app-mwan3 luci-proto-qmi sms-tool
 
 # Add and configure IceG repository
 grep -q IceG_repo /etc/opkg/customfeeds.conf || echo 'src/gz IceG_repo https://github.com/4IceG/Modem-extras/raw/main/myrepo' >> /etc/opkg/customfeeds.conf
