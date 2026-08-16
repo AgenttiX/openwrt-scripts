@@ -9,8 +9,9 @@ is a free and highly versatile router firmware.
 [docs](https://docs.banana-pi.org/en/BPI-R4/BananaPi_BPI-R4),
 [OpenWRT](https://openwrt.org/inbox/toh/sinovoip/bananapi_bpi-r4),
 [Amazon.de](https://www.amazon.de/-/en/gp/product/B0DFCTLXJC/),
-[Youyeetoo](https://www.youyeetoo.com/search/?Keyword=BPI-R4)
-- My has been my go-to device for OpenWRT
+[Youyeetoo](https://www.youyeetoo.com/search/?Keyword=BPI-R4),
+[Geizhals](https://geizhals.eu/banana-pi-r4-router-board-bpi-r4-a3465459.html)
+- This has been my go-to device for OpenWRT
 - There are versions with 4 GB and 8 GB RAM.
   - Stock OpenWRT exposes only 4 GB of RAM, and using the full 8 GB requires a
     [custom variant of OpenWRT](https://github.com/woziwrt/bpi-r4-deploy).
@@ -55,7 +56,9 @@ is a free and highly versatile router firmware.
 [docs](https://docs.banana-pi.org/en/BPI-R4_Pro/BananaPi_BPI-R4_Pro),
 [Amazon.de](https://www.amazon.de/-/en/youyeetoo-Banana-MT7988A-OpenWRT-Gateway/dp/B0GWD66VJP),
 [Youyeetoo](https://www.youyeetoo.com/products/banana-pi-bpi-r4-pro-wifi-7-router-board?VariantsId=13167)
-- 2x 10 Gbps RJ45 ports
+- 2x 10 Gbps SFP+ / RJ45 ports
+  - When deciding between BPI-R4 and BPI-R4 Pro,
+    include the possible need of RJ45-SFP+ adapters for BPI-R4 in your cost calculations.
 - 4x 2.5 Gbps RJ45 ports
 - More M.2 slots
 
