@@ -3,5 +3,7 @@
 *.key
 *.psk
 *.pub
+__pycache__/
 .idea/
+.coverage
 .venv/
