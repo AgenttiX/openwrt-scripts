@@ -1,23 +1,32 @@
 #!/usr/bin/env sh
 set -eu
 
-case "$1" in
-  --pre)
-    # Free port 22 for OpenSSH
-    uci set dropbear.@dropbear[0].Port=2222
-    uci commit dropbear
-    /etc/init.d/dropbear restart
-    exit 0
-    ;;
-  --post)
-    # Disable Dropbear
-    /etc/init.d/dropbear stop
-    /etc/init.d/dropbear disable
-    uci set dropbear.@dropbear[0].Port=22
-    uci commit dropbear
-    exit 0
-    ;;
-esac
+if [ "$#" -gt 1 ]; then
+  echo "Too many arguments."
+  exit 1
+elif [ "$#" = 1 ]; then
+  case "$1" in
+    --pre)
+      # Free port 22 for OpenSSH
+      uci set dropbear.@dropbear[0].Port=2222
+      uci commit dropbear
+      /etc/init.d/dropbear restart
+      exit 0
+      ;;
+    --post)
+      # Disable Dropbear
+      /etc/init.d/dropbear stop
+      /etc/init.d/dropbear disable
+      uci set dropbear.@dropbear[0].Port=22
+      uci commit dropbear
+      exit 0
+      ;;
+    --*)
+      echo "Unknown argument."
+      exit 1
+      ;;
+  esac
+fi
 
 # Install OpenSSH
 if command -v opkg > /dev/null; then
@@ -44,7 +53,6 @@ if [ "${NEW_INSTALL}" = true ]; then
   dropbearconvert dropbear openssh /etc/dropbear/dropbear_ed25519_host_key "${KEY}"
   chmod 600 "${KEY}"
   ssh-keygen -y -f "${KEY}" > "${KEY}.pub"
-  /etc/init.d/sshd restart
 
   # The dropbearconvert package is no longer needed, so this frees up some disk space.
   # if command -v opkg > /dev/null; then
@@ -52,3 +60,5 @@ if [ "${NEW_INSTALL}" = true ]; then
   # else
   #   apk del dropbearconvert
 fi
+
+/etc/init.d/sshd restart
