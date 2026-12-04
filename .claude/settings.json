@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "additionalDirectories": [
+      "../agenttix.github.io",
+      "../linux-scripts",
+      "../private-scripts",
+      "../windows-scripts"
+    ],
+    "deny": [
+      "Edit(**/authorized_keys)",
+      "Edit(**/id_*)",
+      "Edit(**/known_hosts)",
+      "Read(**/id_*[!b])",
+      "Read(**/id_*[!u]b)",
+      "Read(**/id_*[!p]ub)",
+      "Read(**/id_*[!.]pub)",
+      "Read(//etc/dropbear/dropbear_*_host_key)",
+      "Read(//etc/ssh/ssh_host_*_key)",
+      "Read(//etc/wireguard/**)"
+    ]
+  },
+  "enabledPlugins": {
+    "claude-security@claude-plugins-official": true,
+    "github@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true
+  }
+}
