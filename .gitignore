@@ -1,5 +1,7 @@
+*.env
+!*-template.env
 *.key
 *.psk
 *.pub
-.idea
-wireguard/wireguard-settings.env
+.idea/
+.venv/
