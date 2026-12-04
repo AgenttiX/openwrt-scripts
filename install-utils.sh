@@ -25,7 +25,7 @@ done
 # bind-host and curl/wget are required for DDNS
 # qrencode is required for generating WireGuard QR codes.
 PACKAGES=(
-  "bash" "bind-host" "curl" "git" "git-http" "librespeed-go"
+  "bash" "bind-host" "curl" "git" "git-http" "htop" "librespeed-go"
   "luci-app-attendedsysupgrade" "luci-app-ddns" "luci-app-https-dns-proxy" "luci-app-snmpd" "luci-app-wol"
   "luci-proto-wireguard" "mosh-server" "nano" "owut" "qrencode" "tmux" "wpad-mbedtls"
 )
