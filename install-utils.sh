@@ -3,8 +3,9 @@ set -euo pipefail
 # You may need to run these before you can run this script:
 # apk update
 # apk add bash
-
-# TODO: Add checking for the input arguments --5g, --nas --nas-usb
+# Or on older OpenWRT versions:
+# opkg update
+# opkg install bash
 
 INSTALL_5G=false
 INSTALL_NAS=false
@@ -27,7 +28,7 @@ done
 PACKAGES=(
   "bash" "bind-host" "curl" "git" "git-http" "htop" "librespeed-go"
   "luci-app-attendedsysupgrade" "luci-app-ddns" "luci-app-https-dns-proxy" "luci-app-snmpd" "luci-app-wol"
-  "luci-proto-wireguard" "mosh-server" "nano" "owut" "qrencode" "tmux" "wpad-mbedtls"
+  "luci-proto-wireguard" "mosh-server" "nano" "owut" "qrencode" "sudo" "tmux" "wpad-mbedtls" "zsh"
 )
 # The mwan3 package is for load-balancing between multiple WAN connections.
 # QMI is the default mode for Quectel RM520N-GL.
